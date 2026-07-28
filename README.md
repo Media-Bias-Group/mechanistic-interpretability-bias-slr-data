@@ -7,7 +7,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.RECORD_ID.svg)](https://doi.org/10.5281/zenodo.RECORD_ID)
 -->
 
-Cleaned screening and extraction data for *Mechanistic Interpretability for Bias Detection and Mitigation in Language, Vision-Language, and Text-to-Image Models: A Survey*.
+Cleaned screening and extraction data for *Mechanistic Interpretability for Bias Detection and Mitigation in Language, Vision-Language, and Text-to-Image Models: A Systematic Review*.
 
 The release is intentionally minimal. It contains the screening decisions, outlet-ranking decisions, quality assessment, and structured paper-level extraction data needed to audit the review corpus. It does not contain manuscript drafts, PDFs, raw database exports, internal comments, or unrelated working files.
 
