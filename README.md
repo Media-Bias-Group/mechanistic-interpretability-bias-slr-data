@@ -45,6 +45,8 @@ The database-route transition from outlet ranking to quality assessment is repre
 - four duplicate publication versions were consolidated; and
 - 51 distinct records advanced to quality assessment.
 
+Please note that the PRISMA diagram uses compressed, order-independent accounting: it omits the internal 605-record workbook checkpoint, counts four later-identified publication duplicates under duplicate removal and 25 later full-text exclusions under eligibility removal, and therefore preserves the final route totals even though its intermediate stage totals differ from the worksheet row counts.
+
 ## Quality assessment
 
 Each full-text paper was scored from 0 to 2 on five dimensions:
