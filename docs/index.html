@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0076ba">
+
+  <title>Mechanistic Interpretability for Bias Detection and Mitigation | Media Bias Group</title>
+  <meta name="description" content="A systematic review and auditable data release covering 69 studies of mechanistic interpretability for social bias and fairness across language, vision-language, and text-to-image models.">
+  <meta name="keywords" content="mechanistic interpretability, bias, fairness, large language models, vision-language models, text-to-image models, systematic literature review">
+  <meta name="author" content="Filip Kučera, Carsten Eickhoff, Isao Echizen, Radu Timofte, Timo Spinde">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Media Bias Group">
+  <meta property="og:title" content="Mechanistic Interpretability for Bias Detection and Mitigation">
+  <meta property="og:description" content="A 69-study systematic review with public screening, ranking, quality-assessment, and extraction data.">
+  <meta property="og:url" content="https://media-bias-group.github.io/mechanistic-interpretability-bias-slr-data/">
+  <meta property="og:image" content="https://media-bias-group.github.io/mechanistic-interpretability-bias-slr-data/static/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Project summary: 69 retained studies, including 46 database-route and 23 snowball-route studies">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mechanistic Interpretability for Bias Detection and Mitigation">
+  <meta name="twitter:description" content="A 69-study systematic review with auditable screening and extraction data.">
+  <meta name="twitter:image" content="https://media-bias-group.github.io/mechanistic-interpretability-bias-slr-data/static/social-preview.png">
+
+  <meta name="citation_title" content="Mechanistic Interpretability for Bias Detection and Mitigation in Language, Vision-Language, and Text-to-Image Models: A Systematic Review">
+  <meta name="citation_author" content="Kučera, Filip">
+  <meta name="citation_author" content="Eickhoff, Carsten">
+  <meta name="citation_author" content="Echizen, Isao">
+  <meta name="citation_author" content="Timofte, Radu">
+  <meta name="citation_author" content="Spinde, Timo">
+  <meta name="citation_publication_date" content="2026">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Mechanistic Interpretability for Bias Detection and Mitigation in Language, Vision-Language, and Text-to-Image Models: A Systematic Review",
+    "description": "A systematic review and auditable data release covering 69 studies of mechanistic interpretability for social bias and fairness.",
+    "author": [
+      {"@type": "Person", "name": "Filip Kučera", "identifier": "https://orcid.org/0000-0003-0112-9909", "affiliation": {"@type": "Organization", "name": "University of Würzburg"}},
+      {"@type": "Person", "name": "Carsten Eickhoff", "identifier": "https://orcid.org/0000-0001-9895-4061", "affiliation": {"@type": "Organization", "name": "University of Tübingen"}},
+      {"@type": "Person", "name": "Isao Echizen", "identifier": "https://orcid.org/0000-0003-4908-1860", "affiliation": {"@type": "Organization", "name": "National Institute of Informatics"}},
+      {"@type": "Person", "name": "Radu Timofte", "identifier": "https://orcid.org/0000-0002-1478-0402", "affiliation": {"@type": "Organization", "name": "University of Würzburg"}},
+      {"@type": "Person", "name": "Timo Spinde", "identifier": "https://orcid.org/0000-0003-3471-4127", "affiliation": {"@type": "Organization", "name": "National Institute of Informatics"}}
+    ],
+    "dateCreated": "2026",
+    "url": "https://media-bias-group.github.io/mechanistic-interpretability-bias-slr-data/",
+    "image": "https://media-bias-group.github.io/mechanistic-interpretability-bias-slr-data/static/social-preview.png",
+    "keywords": ["mechanistic interpretability", "bias", "fairness", "large language models", "vision-language models", "text-to-image models", "systematic literature review"],
+    "isAccessibleForFree": true,
+    "mainEntity": {
+      "@type": "Dataset",
+      "name": "Mechanistic Interpretability for Bias Detection and Mitigation — Screening and Extraction Data",
+      "description": "Eligibility, outlet-ranking, quality-assessment, and structured extraction records for the review corpus.",
+      "url": "https://github.com/Media-Bias-Group/mechanistic-interpretability-bias-slr-data"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --blue: #0076ba;
+      --green: #008f78;
+      --magenta: #d41876;
+      --yellow: #feae00;
+      --navy: #17365d;
+      --ink: #172033;
+      --muted: #596579;
+      --paper: #ffffff;
+      --soft: #f5f8fb;
+      --line: #dfe7ef;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(23, 54, 93, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+    .shell { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+
+    .group-link, .research-link {
+      position: fixed;
+      z-index: 10;
+      top: 22px;
+      padding: 12px 16px;
+      border: 1px solid rgba(23, 54, 93, 0.12);
+      border-radius: 14px;
+      color: var(--navy);
+      background: rgba(255,255,255,0.94);
+      box-shadow: 0 7px 24px rgba(23, 54, 93, 0.10);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+    }
+    .group-link { left: 22px; }
+    .research-link { right: 22px; }
+    .group-link:hover, .research-link:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(23, 54, 93, 0.16); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 132px 0 82px;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(0,118,186,0.13), transparent 34%),
+        radial-gradient(circle at 88% 24%, rgba(0,171,142,0.12), transparent 30%),
+        linear-gradient(180deg, #fbfdff 0%, #f5f8fb 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 8px;
+      background: linear-gradient(90deg, var(--blue) 0 25%, var(--green) 25% 50%, var(--magenta) 50% 75%, var(--yellow) 75%);
+    }
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 8px 13px;
+      border: 1px solid #cfe3f0;
+      border-radius: 999px;
+      color: var(--blue);
+      background: rgba(255,255,255,0.8);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    h1 {
+      max-width: 980px;
+      margin: 0 auto 26px;
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+    }
+    .title-suffix { display: block; margin-top: 10px; color: var(--navy); font-size: 0.68em; letter-spacing: -0.025em; }
+    .hero-content { text-align: center; }
+    .authors { max-width: 900px; margin: 0 auto; font-size: 18px; font-weight: 600; }
+    .authors a { color: var(--blue); text-decoration: none; }
+    .authors a:hover { text-decoration: underline; }
+    .affiliations { margin: 11px auto 0; color: var(--muted); font-size: 14px; }
+    .status { margin-top: 12px; color: var(--muted); font-size: 14px; font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; margin-top: 30px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      color: #fff;
+      background: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--blue); border-color: var(--blue); }
+    .button.secondary { color: var(--ink); background: #fff; border-color: #cfd9e4; }
+    .button.secondary:hover { color: var(--blue); border-color: var(--blue); }
+    .button.pending { color: #725000; background: #fff8dd; border-color: #f3d36b; }
+
+    .summary {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-top: 54px;
+      text-align: left;
+    }
+    .summary-card, .route-card, .data-card, .qa-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .summary-card { padding: 32px; }
+    .summary-card h2 { margin: 0 0 12px; font-size: 24px; }
+    .summary-card p { margin: 0; color: var(--muted); }
+    .route-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .route-card { padding: 23px; box-shadow: none; }
+    .route-card strong { display: block; font-size: 38px; line-height: 1; }
+    .route-card span { display: block; margin-top: 10px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .route-card.database { border-top: 5px solid var(--green); }
+    .route-card.database strong { color: var(--green); }
+    .route-card.snowball { border-top: 5px solid var(--yellow); }
+    .route-card.snowball strong { color: #a76800; }
+
+    section { padding: 78px 0; }
+    section.alt { background: var(--soft); border-block: 1px solid var(--line); }
+    .section-heading { max-width: 760px; margin: 0 auto 38px; text-align: center; }
+    .section-heading h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.025em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+
+    .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .highlight { padding: 25px; border-left: 4px solid var(--blue); border-radius: 0 14px 14px 0; background: #fff; box-shadow: 0 8px 26px rgba(23,54,93,0.07); }
+    .highlight:nth-child(2) { border-color: var(--green); }
+    .highlight:nth-child(3) { border-color: var(--magenta); }
+    .highlight:nth-child(4) { border-color: var(--yellow); }
+    .highlight:nth-child(5) { border-color: var(--navy); }
+    .highlight:nth-child(6) { border-color: var(--green); }
+    .highlight h3 { margin: 0 0 9px; font-size: 17px; }
+    .highlight p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .data-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .data-card { position: relative; overflow: hidden; padding: 23px; box-shadow: none; }
+    .data-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--blue); }
+    .data-card:nth-child(2)::before { background: var(--magenta); }
+    .data-card:nth-child(3)::before { background: var(--green); }
+    .data-card:nth-child(4)::before, .data-card:nth-child(5)::before { background: var(--yellow); }
+    .data-card strong { display: block; margin-bottom: 8px; font-size: 26px; }
+    .data-card h3 { margin: 0 0 8px; font-size: 15px; }
+    .data-card p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .qa-layout { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 28px; align-items: start; }
+    .qa-card { padding: 30px; box-shadow: none; }
+    .qa-score { font-size: 64px; font-weight: 800; color: var(--green); line-height: 1; }
+    .qa-card h3 { margin: 12px 0 8px; }
+    .qa-card p { margin: 0; color: var(--muted); }
+    .criteria { margin: 0; padding: 0; list-style: none; counter-reset: criterion; }
+    .criteria li { counter-increment: criterion; display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: start; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .criteria li:last-child { border-bottom: 0; }
+    .criteria li::before { content: counter(criterion); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #fff; background: var(--navy); font-size: 13px; font-weight: 800; }
+    .criteria strong { display: block; }
+    .criteria span { color: var(--muted); font-size: 14px; }
+
+    .citation-wrap { max-width: 980px; margin: 0 auto; }
+    .citation-note { color: var(--muted); }
+    .bibtex-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 22px 0 10px; }
+    .bibtex-header h3 { margin: 0; }
+    .copy-button { padding: 9px 14px; border: 1px solid #c9d4e0; border-radius: 10px; color: var(--navy); background: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .copy-button:hover { border-color: var(--blue); color: var(--blue); }
+    pre { overflow-x: auto; margin: 0; padding: 24px; border-radius: 14px; color: #e7edf5; background: #111827; font-size: 13px; line-height: 1.55; }
+
+    footer { padding: 36px 0; color: #d9e3ef; background: var(--navy); font-size: 13px; text-align: center; }
+    footer a { color: #fff; }
+
+    @media (max-width: 900px) {
+      .summary, .qa-layout { grid-template-columns: 1fr; }
+      .highlights { grid-template-columns: 1fr 1fr; }
+      .data-grid { grid-template-columns: 1fr 1fr; }
+      .group-link, .research-link { position: absolute; top: 20px; }
+    }
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 28px, 1080px); }
+      .hero { padding-top: 112px; }
+      .group-link, .research-link { padding: 9px 11px; font-size: 10px; }
+      .group-link { left: 14px; }
+      .research-link { right: 14px; }
+      .highlights, .data-grid, .route-grid { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      .summary-card, .qa-card { padding: 23px; }
+      .bibtex-header { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="group-link" href="https://media-bias-research.org/" target="_blank" rel="noopener noreferrer">Media Bias Group</a>
+  <a class="research-link" href="https://media-bias-research.org/research/" target="_blank" rel="noopener noreferrer">More Research</a>
+
+  <main>
+    <header class="hero">
+      <div class="shell hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Systematic literature review · Manuscript under review</div>
+        <h1>Mechanistic Interpretability for Bias Detection and Mitigation in Language, Vision-Language, and Text-to-Image Models<span class="title-suffix">A Systematic Review</span></h1>
+        <div class="authors">
+          <a href="https://orcid.org/0000-0003-0112-9909" target="_blank" rel="noopener noreferrer">Filip Kučera</a>,
+          <a href="https://orcid.org/0000-0001-9895-4061" target="_blank" rel="noopener noreferrer">Carsten Eickhoff</a>,
+          <a href="https://orcid.org/0000-0003-4908-1860" target="_blank" rel="noopener noreferrer">Isao Echizen</a>,
+          <a href="https://orcid.org/0000-0002-1478-0402" target="_blank" rel="noopener noreferrer">Radu Timofte</a>,
+          <a href="https://orcid.org/0000-0003-3471-4127" target="_blank" rel="noopener noreferrer">Timo Spinde</a>
+        </div>
+        <div class="affiliations">University of Würzburg · University of Tübingen · National Institute of Informatics</div>
+        <div class="status">2026 · Temporary project record</div>
+
+        <div class="actions" aria-label="Project resources">
+          <a class="button" href="https://github.com/Media-Bias-Group/mechanistic-interpretability-bias-slr-data" target="_blank" rel="noopener noreferrer">Repository</a>
+          <a class="button" href="https://github.com/Media-Bias-Group/mechanistic-interpretability-bias-slr-data/raw/refs/heads/main/data/SLR_screening_and_extraction.xlsx">Download data</a>
+          <a class="button secondary" href="#citation">BibTeX</a>
+          <a class="button pending" href="https://github.com/Media-Bias-Group/mechanistic-interpretability-bias-slr-data/releases" target="_blank" rel="noopener noreferrer">Zenodo DOI pending</a>
+        </div>
+
+        <div class="summary">
+          <article class="summary-card">
+            <h2>A review built for traceability</h2>
+            <p>Bias in foundation models spans distinct groups, contexts, harms, and fairness objectives. This review connects model-internal evidence and intervention to social-bias and fairness claims, while releasing the paper-level screening, quality-assessment, and analytical coding needed to audit the synthesis.</p>
+          </article>
+          <div class="route-grid" aria-label="Retained study routes">
+            <article class="route-card database"><strong>46</strong><span>Database-route studies</span></article>
+            <article class="route-card snowball"><strong>23</strong><span>Snowball-route studies</span></article>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="alt" id="highlights">
+      <div class="shell">
+        <div class="section-heading">
+          <h2>Review highlights</h2>
+          <p>The synthesis connects methods, evidence, model architecture, evaluation design, reproducibility, and reported limitations.</p>
+        </div>
+        <div class="highlights">
+          <article class="highlight"><h3>69-study synthesis</h3><p>The final corpus contains 46 studies from structured database search and 23 studies recovered through backward snowballing.</p></article>
+          <article class="highlight"><h3>Three model settings</h3><p>The review spans language models, vision-language models, and language-conditioned text-to-image models.</p></article>
+          <article class="highlight"><h3>Method-to-evidence taxonomy</h3><p>Paper-level coding links MI families and intervention loci to the evidence used to support bias and fairness claims.</p></article>
+          <article class="highlight"><h3>59 mitigation studies</h3><p>Most retained studies primarily intervene to reduce a measured signal; 10 primarily diagnose or localize bias-relevant behavior.</p></article>
+          <article class="highlight"><h3>Explicit quality threshold</h3><p>Five QA dimensions are scored from 0 to 2. Studies scoring at least 6 out of 10 are retained for synthesis.</p></article>
+          <article class="highlight"><h3>Auditable public data</h3><p>The release keeps eligibility, outlet ranking, QA decisions, and extraction evidence separate while preserving provenance.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="data">
+      <div class="shell">
+        <div class="section-heading">
+          <h2>Release workbook</h2>
+          <p>One color-coded Excel workbook contains the publication-facing records. Working comments, raw exports, and manuscript files are excluded.</p>
+        </div>
+        <div class="data-grid">
+          <article class="data-card"><strong>605</strong><h3>Database eligibility</h3><p>Initial screening records; 155 were marked eligible.</p></article>
+          <article class="data-card"><strong>155</strong><h3>Database ranking</h3><p>Outlet assessment against the stated journal and conference rule.</p></article>
+          <article class="data-card"><strong>51</strong><h3>Database extraction</h3><p>46 retained studies and five QA exclusions.</p></article>
+          <article class="data-card"><strong>115</strong><h3>Snowball eligibility</h3><p>Citation-linked candidates screened separately.</p></article>
+          <article class="data-card"><strong>24</strong><h3>Snowball extraction</h3><p>23 retained studies and one QA-score-5 exclusion.</p></article>
+        </div>
+        <div class="actions">
+          <a class="button" href="https://github.com/Media-Bias-Group/mechanistic-interpretability-bias-slr-data/raw/refs/heads/main/data/SLR_screening_and_extraction.xlsx">Download the Excel workbook</a>
+          <a class="button secondary" href="https://github.com/Media-Bias-Group/mechanistic-interpretability-bias-slr-data#data" target="_blank" rel="noopener noreferrer">Read the data notes</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="quality-assessment">
+      <div class="shell">
+        <div class="section-heading">
+          <h2>Quality assessment</h2>
+          <p>Eligibility determines scope; quality assessment determines whether an in-scope study supports systematic comparison.</p>
+        </div>
+        <div class="qa-layout">
+          <article class="qa-card">
+            <div class="qa-score">≥ 6</div>
+            <h3>Retention threshold</h3>
+            <p>Each dimension contributes 0, 1, or 2 points. The maximum is 10; papers scoring 5 or lower are excluded from the main synthesis.</p>
+          </article>
+          <article class="qa-card">
+            <ol class="criteria">
+              <li><div><strong>Mechanistic specificity</strong><span>Clarity of the internal component, feature, pathway, activation, or weight claim.</span></div></li>
+              <li><div><strong>Causal or intervention validation</strong><span>Strength of intervention, ablation, patching, mediation, or equivalent validation.</span></div></li>
+              <li><div><strong>Bias/fairness evaluation</strong><span>Clarity and repeatability of the outcome and success criterion.</span></div></li>
+              <li><div><strong>Reproducibility and reporting</strong><span>Detail and artifacts sufficient to reproduce the core procedure.</span></div></li>
+              <li><div><strong>Bias/fairness centrality</strong><span>Whether social bias or fairness is the main target or a secondary case.</span></div></li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation">
+      <div class="shell citation-wrap">
+        <div class="section-heading">
+          <h2>Temporary citation</h2>
+          <p>This entry identifies the manuscript while it is under review. Replace it with the archival citation once a publisher or preprint record exists.</p>
+        </div>
+        <div class="bibtex-header">
+          <h3>BibTeX</h3>
+          <button class="copy-button" id="copy-bibtex" type="button">Copy BibTeX</button>
+        </div>
+        <pre><code id="bibtex-code">@unpublished{kuceraMechanisticInterpretabilityBias2026,
+  title  = {Mechanistic Interpretability for Bias Detection and Mitigation in Language, Vision-Language, and Text-to-Image Models: A Systematic Review},
+  author = {Ku\v{c}era, Filip and Eickhoff, Carsten and Echizen, Isao and Timofte, Radu and Spinde, Timo},
+  year   = {2026},
+  note   = {Manuscript under review. Temporary citation; replace with the archival record after publication},
+  url    = {https://media-bias-group.github.io/mechanistic-interpretability-bias-slr-data/}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <p>Media Bias Group · Project data and page maintained in one repository.</p>
+      <p>Page structure follows the group’s adaptations of the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+    const copyButton = document.getElementById("copy-bibtex");
+    copyButton.addEventListener("click", async () => {
+      const citation = document.getElementById("bibtex-code").textContent;
+      try {
+        await navigator.clipboard.writeText(citation);
+        copyButton.textContent = "Copied";
+      } catch (_error) {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById("bibtex-code"));
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copyButton.textContent = "Selected — copy manually";
+      }
+      window.setTimeout(() => { copyButton.textContent = "Copy BibTeX"; }, 1800);
+    });
+  </script>
+</body>
+</html>

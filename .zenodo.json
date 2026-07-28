@@ -1,0 +1,43 @@
+{
+  "title": "Mechanistic Interpretability for Bias Detection and Mitigation in Language, Vision-Language, and Text-to-Image Models: A Systematic Review — Screening and Extraction Data",
+  "description": "Cleaned eligibility-screening, outlet-ranking, quality-assessment, and structured extraction data for a systematic review of mechanistic interpretability methods for social bias and fairness.",
+  "creators": [
+    {
+      "name": "Kučera, Filip",
+      "orcid": "0000-0003-0112-9909",
+      "affiliation": "University of Würzburg"
+    },
+    {
+      "name": "Eickhoff, Carsten",
+      "orcid": "0000-0001-9895-4061",
+      "affiliation": "University of Tübingen"
+    },
+    {
+      "name": "Echizen, Isao",
+      "orcid": "0000-0003-4908-1860",
+      "affiliation": "National Institute of Informatics"
+    },
+    {
+      "name": "Timofte, Radu",
+      "orcid": "0000-0002-1478-0402",
+      "affiliation": "University of Würzburg"
+    },
+    {
+      "name": "Spinde, Timo",
+      "orcid": "0000-0003-3471-4127",
+      "affiliation": "National Institute of Informatics"
+    }
+  ],
+  "upload_type": "dataset",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "mechanistic interpretability",
+    "bias",
+    "fairness",
+    "large language models",
+    "vision-language models",
+    "text-to-image models",
+    "systematic literature review"
+  ]
+}

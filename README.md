@@ -1,8 +1,23 @@
-# Mechanistic Interpretability for Bias and Fairness — SLR Data
+# Mechanistic Interpretability for Bias Detection and Mitigation
 
-This repository contains the cleaned spreadsheet supplement for *Mechanistic Interpretability Methods for Bias Detection & Mitigation in (Vision-)Language Models: A Systematic Literature Review*.
+[![Project page](https://img.shields.io/badge/Project-Page-0076BA?style=flat-square&logo=githubpages&logoColor=white)](https://media-bias-group.github.io/mechanistic-interpretability-bias-slr-data/)
+[![Data workbook](https://img.shields.io/badge/Data-XLSX-00AB8E?style=flat-square&logo=libreofficecalc&logoColor=white)](data/SLR_screening_and_extraction.xlsx)
+[![Zenodo DOI pending](https://img.shields.io/badge/DOI-Zenodo%20pending-FEAE00?style=flat-square&logo=zenodo&logoColor=white)](https://github.com/Media-Bias-Group/mechanistic-interpretability-bias-slr-data/releases)
+<!-- After deposit, replace the pending badge with:
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.RECORD_ID.svg)](https://doi.org/10.5281/zenodo.RECORD_ID)
+-->
+
+Cleaned screening and extraction data for *Mechanistic Interpretability for Bias Detection and Mitigation in Language, Vision-Language, and Text-to-Image Models: A Systematic Review*.
 
 The release is intentionally minimal. It contains the screening decisions, outlet-ranking decisions, quality assessment, and structured paper-level extraction data needed to audit the review corpus. It does not contain manuscript drafts, PDFs, raw database exports, internal comments, or unrelated working files.
+
+## Project page
+
+The project page is stored in [`docs/`](docs/) so the data and website can be maintained in one repository. Its deployment URL is:
+
+<https://media-bias-group.github.io/mechanistic-interpretability-bias-slr-data/>
+
+GitHub Pages should publish from the `main` branch and `/docs` folder. Because the organization currently uses GitHub Free, Pages can be enabled after this repository is made public; private-repository Pages requires a paid organization plan.
 
 ## Data
 
@@ -47,6 +62,12 @@ The workbook is a publication copy derived from the working review workbook. Cle
 
 No include/exclude decision, QA dimension, QA score, or structured analytical code was changed during release cleaning.
 
-## Citation and license
+## Temporary citation
 
-Citation metadata and a release license will be added when the manuscript’s final bibliographic record and repository release terms are confirmed.
+The manuscript does not yet have a final archival record. Until it does, use the temporary BibTeX entry in [`CITATION.bib`](CITATION.bib). Replace it with the publisher or preprint citation when that record is available.
+
+## Zenodo preparation
+
+Zenodo metadata is prepared in [`.zenodo.json`](.zenodo.json). After enabling this repository in the Zenodo GitHub integration and creating the first GitHub release, replace the pending badge above with the DOI badge supplied by Zenodo.
+
+The data license is intentionally not declared here until the release terms are confirmed.
