@@ -26,12 +26,24 @@ GitHub Pages should publish from the `main` branch and `/docs` folder. Because t
 | Worksheet | Records | Scope |
 |---|---:|---|
 | `Database Eligibility` | 605 | Database-route records screened against the eligibility criteria; 155 were marked eligible. |
-| `Database Ranking` | 155 | Eligible database-route records assessed against the Q1 journal or A*/A conference outlet rule. |
+| `Database Ranking` | 155 | Eligible database-route records assessed against the Q1 journal or A*/A conference outlet rule. Eighty passed; 51 distinct records advanced to quality assessment after 25 full-text eligibility exclusions and four duplicate-version consolidations. |
 | `Database Extraction` | 51 | Full-text quality assessment and extraction: 46 retained studies and five studies excluded at scores of five or lower. |
-| `Snowball Eligibility` | 115 | Citation-linked records screened separately. Twenty-five were eligible, including one duplicate of a database-route study. |
+| `Snowball Eligibility` | 115 | Citation-linked records screened separately. Twenty-five were eligible, including one database-route duplicate; 24 advanced to quality assessment. |
 | `Snowball Extraction` | 24 | Deduplicated full-text quality assessment and extraction: 23 retained studies and one study excluded with a QA score of five. |
 
 The final synthesis corpus contains **69 studies: 46 from database search and 23 from snowballing**. Snowballed papers were not subjected to outlet-rank filtering, following the review methodology.
+
+## Provenance
+
+The five publication sheets are generated from the review team's authoritative working workbook, `SLR_Paper_Screening_schema_v2.xlsx`. Record inclusion, ordering, eligibility flags, outlet decisions, QA dimensions, QA scores, and structured extraction codes are selected from that source. The public workbook stores the source file's SHA-256 checksum in its document metadata.
+
+The database-route transition from outlet ranking to quality assessment is represented explicitly in `Database Ranking`:
+
+- 155 records were ranked;
+- 80 passed the outlet criterion;
+- 25 were excluded during subsequent full-text eligibility reassessment;
+- four duplicate publication versions were consolidated; and
+- 51 distinct records advanced to quality assessment.
 
 ## Quality assessment
 
@@ -53,11 +65,11 @@ The workbook is a publication copy derived from the working review workbook. Cle
 
 - database and snowballing provenance were separated;
 - imported abstracts and internal timestamps were omitted;
-- threaded comments, internal RQ notes, paper-card prose, and legacy helper columns were omitted;
-- informal decision notes were rewritten in neutral language without changing decisions;
+- threaded comments, informal screening notes, internal RQ notes, paper-card prose, raw/free-text extraction fields, and legacy helper columns were omitted;
+- structured disposition columns were derived from the recorded source decisions to make route transitions auditable;
 - obvious encoding artifacts and stray editorial markers were corrected;
 - raw links were reduced to one canonical record URL, preferring DOI links;
-- formula-derived flags were resolved to portable values; and
+- formula-derived flags were resolved to portable values;
 - the database-ranking eligibility flag was recomputed from the recorded outlet-rank decision and screening fields, correcting a working-sheet formula reference error.
 
 No include/exclude decision, QA dimension, QA score, or structured analytical code was changed during release cleaning.
