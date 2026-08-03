@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#0076ba">
+  <meta name="theme-color" content="#5245ea">
+  <link rel="icon" href="static/favicon.ico" sizes="any">
 
   <title>Mechanistic Interpretability for Bias Detection and Mitigation | Media Bias Group</title>
   <meta name="description" content="A systematic review and auditable data release covering 69 studies of mechanistic interpretability for social bias and fairness across language, vision-language, and text-to-image models.">
@@ -71,18 +72,23 @@
 
   <style>
     :root {
-      --blue: #0076ba;
+      --blue: #5245ea;
+      --blue-hover: #4338c8;
       --green: #008f78;
       --magenta: #d41876;
       --yellow: #feae00;
-      --navy: #17365d;
-      --ink: #172033;
-      --muted: #596579;
+      --navy: #151617;
+      --ink: #151617;
+      --muted: #64748b;
       --paper: #ffffff;
-      --soft: #f5f8fb;
-      --line: #dfe7ef;
-      --radius: 18px;
-      --shadow: 0 18px 50px rgba(23, 54, 93, 0.12);
+      --soft: #f7f6fe;
+      --accent-soft: rgba(118, 105, 255, 0.068);
+      --line: #e2e8f0;
+      --radius: 16px;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.10), 0 2px 4px -2px rgba(0, 0, 0, 0.10);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.10), 0 4px 6px -4px rgba(0, 0, 0, 0.10);
+      --gradient-accent: linear-gradient(135deg, #7569ff 0%, #5245ea 100%);
     }
 
     * { box-sizing: border-box; }
@@ -99,42 +105,72 @@
     a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
     .shell { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
 
-    .group-link, .research-link {
+    .mbg-logo-btn {
       position: fixed;
-      z-index: 10;
-      top: 22px;
-      padding: 12px 16px;
-      border: 1px solid rgba(23, 54, 93, 0.12);
-      border-radius: 14px;
-      color: var(--navy);
-      background: rgba(255,255,255,0.94);
-      box-shadow: 0 7px 24px rgba(23, 54, 93, 0.10);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-      backdrop-filter: blur(10px);
+      z-index: 1100;
+      top: 24px;
+      left: 24px;
+      width: 210px;
+      height: 100px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
     }
-    .group-link { left: 22px; }
-    .research-link { right: 22px; }
-    .group-link:hover, .research-link:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(23, 54, 93, 0.16); }
+    .mbg-logo-btn:hover { transform: scale(1.04); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); }
+    .mbg-logo-img { display: block; width: 100%; height: 100%; padding: 10px; object-fit: cover; }
+    .research-link {
+      position: fixed;
+      z-index: 1100;
+      top: 32px;
+      right: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--ink);
+      background: #fff;
+      box-shadow: var(--shadow-md);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .research-link:hover { transform: translateY(-2px); border-color: var(--blue); box-shadow: var(--shadow-lg); }
+    .scroll-to-top {
+      position: fixed;
+      z-index: 1000;
+      right: 32px;
+      bottom: 32px;
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      border: 0;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--blue);
+      box-shadow: var(--shadow-lg);
+      font: inherit;
+      font-size: 20px;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+    .scroll-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .scroll-to-top:hover { background: var(--blue-hover); transform: translateY(-3px); }
 
     .hero {
       position: relative;
       overflow: hidden;
-      padding: 132px 0 82px;
-      background:
-        radial-gradient(circle at 12% 12%, rgba(0,118,186,0.13), transparent 34%),
-        radial-gradient(circle at 88% 24%, rgba(0,171,142,0.12), transparent 30%),
-        linear-gradient(180deg, #fbfdff 0%, #f5f8fb 100%);
+      padding: 150px 0 82px;
+      background: linear-gradient(180deg, #ffffff 0%, #fbfaff 100%);
       border-bottom: 1px solid var(--line);
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto;
-      height: 8px;
-      background: linear-gradient(90deg, var(--blue) 0 25%, var(--green) 25% 50%, var(--magenta) 50% 75%, var(--yellow) 75%);
     }
     .eyebrow {
       display: inline-flex;
@@ -142,24 +178,25 @@
       align-items: center;
       margin-bottom: 20px;
       padding: 8px 13px;
-      border: 1px solid #cfe3f0;
-      border-radius: 999px;
+      border: 1px solid #e4e1fb;
+      border-radius: 12px;
       color: var(--blue);
-      background: rgba(255,255,255,0.8);
+      background: var(--accent-soft);
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
     h1 {
       max-width: 980px;
       margin: 0 auto 26px;
-      font-size: clamp(38px, 6vw, 68px);
-      line-height: 1.08;
-      letter-spacing: -0.045em;
+      font-size: clamp(38px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
     }
-    .title-suffix { display: block; margin-top: 10px; color: var(--navy); font-size: 0.68em; letter-spacing: -0.025em; }
+    .title-suffix { display: block; margin-top: 12px; color: var(--muted); font-size: 0.68em; letter-spacing: -0.02em; }
     .hero-content { text-align: center; }
     .authors { max-width: 900px; margin: 0 auto; font-size: 18px; font-weight: 600; }
     .authors a { color: var(--blue); text-decoration: none; }
@@ -173,18 +210,19 @@
       justify-content: center;
       min-height: 46px;
       padding: 0 20px;
-      border: 2px solid var(--ink);
-      border-radius: 999px;
+      border: 0;
+      border-radius: 12px;
       color: #fff;
       background: var(--ink);
+      box-shadow: var(--shadow-md);
       font-size: 14px;
       font-weight: 700;
       text-decoration: none;
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .button:hover { transform: translateY(-2px); background: var(--blue); border-color: var(--blue); }
-    .button.secondary { color: var(--ink); background: #fff; border-color: #cfd9e4; }
-    .button.secondary:hover { color: var(--blue); border-color: var(--blue); }
+    .button:hover { transform: translateY(-2px); background: var(--blue); box-shadow: var(--shadow-lg); }
+    .button.secondary { border: 2px solid var(--line); color: var(--ink); background: #fff; box-shadow: var(--shadow-sm); }
+    .button.secondary:hover { color: var(--blue); border-color: var(--blue); background: #fff; box-shadow: var(--shadow-md); }
 
     .summary {
       display: grid;
@@ -198,7 +236,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: #fff;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-md);
     }
     .summary-card { padding: 32px; }
     .summary-card h2 { margin: 0 0 12px; font-size: 24px; }
@@ -215,7 +253,8 @@
     section { padding: 78px 0; }
     section.alt { background: var(--soft); border-block: 1px solid var(--line); }
     .section-heading { max-width: 760px; margin: 0 auto 38px; text-align: center; }
-    .section-heading h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.025em; }
+    .section-heading h2 { position: relative; margin: 0 0 18px; padding-bottom: 16px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.025em; }
+    .section-heading h2::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 60px; height: 3px; border-radius: 2px; background: var(--gradient-accent); transform: translateX(-50%); }
     .section-heading p { margin: 0; color: var(--muted); }
 
     .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -254,25 +293,27 @@
     .citation-note { color: var(--muted); }
     .bibtex-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 22px 0 10px; }
     .bibtex-header h3 { margin: 0; }
-    .copy-button { padding: 9px 14px; border: 1px solid #c9d4e0; border-radius: 10px; color: var(--navy); background: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .copy-button:hover { border-color: var(--blue); color: var(--blue); }
-    pre { overflow-x: auto; margin: 0; padding: 24px; border-radius: 14px; color: #e7edf5; background: #111827; font-size: 13px; line-height: 1.55; }
+    .copy-button { padding: 10px 15px; border: 0; border-radius: 12px; color: #fff; background: var(--blue); box-shadow: var(--shadow-sm); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .copy-button:hover { background: var(--blue-hover); box-shadow: var(--shadow-md); }
+    pre { overflow-x: auto; margin: 0; padding: 24px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: #f1f5f9; box-shadow: var(--shadow-sm); font-size: 13px; line-height: 1.55; }
 
-    footer { padding: 36px 0; color: #d9e3ef; background: var(--navy); font-size: 13px; text-align: center; }
-    footer a { color: #fff; }
+    footer { padding: 42px 0; border-top: 1px solid var(--line); color: var(--muted); background: var(--soft); font-size: 13px; text-align: center; }
+    footer a { color: var(--blue); text-decoration: none; }
+    footer a:hover { color: var(--blue-hover); text-decoration: underline; }
 
     @media (max-width: 900px) {
       .summary, .qa-layout { grid-template-columns: 1fr; }
       .highlights { grid-template-columns: 1fr 1fr; }
       .data-grid { grid-template-columns: 1fr 1fr; }
-      .group-link, .research-link { position: absolute; top: 20px; }
+      .mbg-logo-btn, .research-link { position: absolute; }
     }
     @media (max-width: 620px) {
       .shell { width: min(100% - 28px, 1080px); }
-      .hero { padding-top: 112px; }
-      .group-link, .research-link { padding: 9px 11px; font-size: 10px; }
-      .group-link { left: 14px; }
-      .research-link { right: 14px; }
+      .hero { padding-top: 118px; }
+      .mbg-logo-btn { top: 14px; left: 14px; width: 140px; height: 70px; }
+      .mbg-logo-img { padding: 7px; }
+      .research-link { top: 18px; right: 14px; padding: 9px 11px; font-size: 11px; }
+      .scroll-to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; }
       .highlights, .data-grid, .route-grid { grid-template-columns: 1fr; }
       section { padding: 58px 0; }
       .summary-card, .qa-card { padding: 23px; }
@@ -285,10 +326,13 @@
   </style>
 </head>
 <body>
-  <a class="group-link" href="https://media-bias-research.org/" target="_blank" rel="noopener noreferrer">Media Bias Group</a>
-  <a class="research-link" href="https://media-bias-research.org/research/" target="_blank" rel="noopener noreferrer">More Research</a>
+  <a class="mbg-logo-btn" href="https://media-bias-research.org/" title="Back to the Media Bias Group website" aria-label="Media Bias Group">
+    <img class="mbg-logo-img" src="static/MediaBiasGroup_Logo_typobold-scaled-scaled.webp" alt="Media Bias Group logo">
+  </a>
+  <a class="research-link" href="https://media-bias-research.org/research/" target="_blank" rel="noopener noreferrer">More Research <span aria-hidden="true">↗</span></a>
+  <button class="scroll-to-top" type="button" title="Scroll to top" aria-label="Scroll to top">↑</button>
 
-  <main>
+  <main id="main-content">
     <header class="hero">
       <div class="shell hero-content">
         <div class="eyebrow"><span class="eyebrow-dot"></span> Systematic literature review · Manuscript under review</div>
@@ -415,6 +459,13 @@
 
   <script>
     const copyButton = document.getElementById("copy-bibtex");
+    const scrollButton = document.querySelector(".scroll-to-top");
+    const updateScrollButton = () => scrollButton.classList.toggle("visible", window.scrollY > 500);
+    window.addEventListener("scroll", updateScrollButton, { passive: true });
+    scrollButton.addEventListener("click", () => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    });
     copyButton.addEventListener("click", async () => {
       const citation = document.getElementById("bibtex-code").textContent;
       try {
