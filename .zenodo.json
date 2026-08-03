@@ -30,6 +30,7 @@
   ],
   "upload_type": "dataset",
   "access_right": "open",
+  "license": "cc-zero",
   "keywords": [
     "mechanistic interpretability",
     "bias",

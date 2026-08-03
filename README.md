@@ -2,10 +2,7 @@
 
 [![Project page](https://img.shields.io/badge/Project-Page-0076BA?style=flat-square&logo=githubpages&logoColor=white)](https://media-bias-group.github.io/mechanistic-interpretability-bias-slr-data/)
 [![Data workbook](https://img.shields.io/badge/Data-XLSX-00AB8E?style=flat-square&logo=libreofficecalc&logoColor=white)](data/SLR_screening_and_extraction.xlsx)
-[![Zenodo DOI pending](https://img.shields.io/badge/DOI-Zenodo%20pending-FEAE00?style=flat-square&logo=zenodo&logoColor=white)](https://github.com/Media-Bias-Group/mechanistic-interpretability-bias-slr-data/releases)
-<!-- After deposit, replace the pending badge with:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.RECORD_ID.svg)](https://doi.org/10.5281/zenodo.RECORD_ID)
--->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21768590.svg)](https://doi.org/10.5281/zenodo.21768590)
 
 Cleaned screening and extraction data for *Mechanistic Interpretability for Bias Detection and Mitigation in Language, Vision-Language, and Text-to-Image Models: A Systematic Review*.
 
@@ -17,7 +14,7 @@ The project page is stored in [`docs/`](docs/) so the data and website can be ma
 
 <https://media-bias-group.github.io/mechanistic-interpretability-bias-slr-data/>
 
-GitHub Pages should publish from the `main` branch and `/docs` folder. Because the organization currently uses GitHub Free, Pages can be enabled after this repository is made public; private-repository Pages requires a paid organization plan.
+GitHub Pages publishes from the `main` branch and `/docs` folder.
 
 ## Data
 
@@ -80,8 +77,8 @@ No include/exclude decision, QA dimension, QA score, or structured analytical co
 
 The manuscript does not yet have a final archival record. Until it does, use the temporary BibTeX entry in [`CITATION.bib`](CITATION.bib). Replace it with the publisher or preprint citation when that record is available.
 
-## Zenodo preparation
+## Zenodo archive
 
-Zenodo metadata is prepared in [`.zenodo.json`](.zenodo.json). After enabling this repository in the Zenodo GitHub integration and creating the first GitHub release, replace the pending badge above with the DOI badge supplied by Zenodo.
+The archived dataset is available at [10.5281/zenodo.21768590](https://doi.org/10.5281/zenodo.21768590). This concept DOI resolves to the latest version of the record; metadata for future releases is maintained in [`.zenodo.json`](.zenodo.json).
 
-The data license is intentionally not declared here until the release terms are confirmed.
+Zenodo records the dataset license as [Creative Commons Zero v1.0](https://creativecommons.org/publicdomain/zero/1.0/).
